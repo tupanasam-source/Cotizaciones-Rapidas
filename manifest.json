@@ -1,1 +1,38 @@
-{"name": "Cotización Rápida", "short_name": "Cotiza", "start_url": ".", "display": "standalone", "background_color": "#0b2a3a", "theme_color": "#0b2a3a", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "id": "./?source=pwa",
+  "name": "Cotización Rápida",
+  "short_name": "Cotiza",
+  "description": "Genera cotizaciones, notas de remisión, tickets de 58 mm y datos de facturación desde tu celular, incluso sin internet.",
+  "lang": "es-MX",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2a3a",
+  "theme_color": "#0b2a3a",
+  "categories": [
+    "business",
+    "productivity",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

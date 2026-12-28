@@ -12,7 +12,8 @@
 <style>
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
-body{margin:0;font:16px system-ui,-apple-system,sans-serif;background:#eef2f4;color:#132530;padding-bottom:92px}
+body{margin:0;font:16px system-ui,-apple-system,sans-serif;background:#eef2f4;color:#132530;padding-bottom:150px}
+#s{position:fixed;left:14px;bottom:calc(72px + env(safe-area-inset-bottom));width:56px;height:56px;margin:0;border-radius:50%;background:#0b2a3a;color:#fff;font-size:26px;box-shadow:0 4px 12px #0005;z-index:11}
 header{background:#0b2a3a;color:#fff;padding:12px 16px;font-weight:700;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 header img{height:34px;max-width:90px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
 main{max-width:600px;margin:auto;padding:12px}
@@ -66,6 +67,7 @@ nav .on{color:#0f766e;border-top:3px solid #0f766e;background:#f0fdfa}
   <button data-v="docs">📁 Carpeta</button>
   <button data-v="neg">🏪 Negocio</button>
 </nav>
+<button id="s" aria-label="Mi negocio y opciones">S</button>
 <div id="hoja"></div>
 <script>
 const K = 'cotrapida_v1';
@@ -574,6 +576,7 @@ document.querySelector('nav').addEventListener('click', e => {
   if (b) go(b.dataset.v);
 });
 
+$('#s').addEventListener('click', () => go('neg'));
 go('nueva');
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
