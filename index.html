@@ -1,78 +1,587 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b2a3a"><title>Cotización Rápida</title><style>
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:#eef2f4;color:#132530;padding-bottom:150px}
-header{background:#0b2a3a;color:#fff;padding:14px 16px;font-weight:700}main{max-width:600px;margin:auto;padding:12px}
-.c{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px}label{font-size:13px;color:#566;display:block}
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b2a3a">
+<meta name="description" content="Cotizaciones, remisiones, tickets de 58 mm y datos de facturación desde tu celular, incluso sin internet.">
+<title>Cotización Rápida</title>
+<style>
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;font:16px system-ui,-apple-system,sans-serif;background:#eef2f4;color:#132530;padding-bottom:92px}
+header{background:#0b2a3a;color:#fff;padding:12px 16px;font-weight:700;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+header img{height:34px;max-width:90px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+main{max-width:600px;margin:auto;padding:12px}
+.c{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(11,42,58,.06)}
+label{font-size:13px;color:#4a5d68;display:block;font-weight:500}
 input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5da;border-radius:8px;font:inherit;margin:3px 0 9px;background:#fff;color:inherit}
-button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:11px 14px;background:#dde6ea;color:#0b2a3a;margin:3px 2px}
-.p{background:#0f766e;color:#fff}.w{width:100%}.it{display:grid;grid-template-columns:1fr 1.4fr auto;gap:6px}.it input:first-child{grid-column:1/-1}
-.tot{font-size:28px;font-weight:800;text-align:right}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #cbd5da;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none}nav .on{color:#0f766e;border-bottom:3px solid}
-#s{position:fixed;right:14px;bottom:72px;width:56px;height:56px;border-radius:50%;background:#0b2a3a;color:#fff;font-size:26px;box-shadow:0 4px 12px #0005}
-header{display:flex;align-items:center;gap:10px}header img{height:36px;max-width:90px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
-.logo{display:block;max-width:160px;max-height:90px;margin:4px 0 8px}#hoja img{max-width:45mm;max-height:25mm}
+input:focus,select:focus,textarea:focus{outline:2px solid #0f766e33;border-color:#0f766e}
+button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:8px;padding:10px 13px;background:#dde6ea;color:#0b2a3a;margin:3px 2px;cursor:pointer}
+button:active{transform:scale(.98)}
+.p{background:#0f766e;color:#fff}
+.d{background:#fee2e2;color:#991b1b}
+.w{width:100%;margin:4px 0}
+.it{display:grid;grid-template-columns:1fr 1.3fr auto;gap:6px;align-items:end;padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed #e2e8ec}
+.it:last-of-type{border-bottom:0;margin-bottom:2px}
+.it .desc{grid-column:1/-1;margin-bottom:0}
+.it input{margin-bottom:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tot{font-size:28px;font-weight:800;text-align:right;color:#0b2a3a;margin:4px 0 8px}
+.sub{font-size:13px;color:#4a5d68;text-align:right;line-height:1.5}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.chips button{flex:1;min-width:85px;padding:8px 10px;font-size:13px}
+.chips .on{background:#0b2a3a;color:#fff}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#fef3c7;color:#92400e}
+.badge.ok{background:#d1fae5;color:#065f46}
+.actions{display:flex;flex-wrap:wrap;gap:2px;margin-top:6px}
+.muted{font-size:13px;color:#566973;margin:4px 0}
+.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:10px;font-size:13px;margin-bottom:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #cbd5da;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{flex:1;background:none;margin:0;border-radius:0;padding:12px 6px;color:#566973;font-size:14px}
+nav .on{color:#0f766e;border-top:3px solid #0f766e;background:#f0fdfa}
+.logo{display:block;max-width:160px;max-height:90px;margin:4px 0 8px;border-radius:6px}
 #hoja{display:none}
-@media print{body{background:#fff;padding:0}body>:not(#hoja){display:none}#hoja{display:block;padding:8mm}#hoja.t{width:58mm;padding:0;font-size:11px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #999;padding:4px 2px;vertical-align:top}.r{text-align:right}}
-</style></head><body><header id="h">Cotización Rápida</header><main id="m"></main>
-<nav><button data-v="nueva">➕ Cotizar</button><button data-v="docs">📁 Carpeta</button><button data-v="neg">🏪 Negocio</button></nav>
-<button id="s" aria-label="Mi negocio y opciones">S</button><div id="hoja"></div>
+#hoja img{max-width:45mm;max-height:25mm;object-fit:contain}
+@media print{
+  body{background:#fff;padding:0;color:#000}
+  body>:not(#hoja){display:none!important}
+  #hoja{display:block!important;padding:8mm}
+  #hoja.t{width:58mm;padding:2mm;font-size:11px;line-height:1.3}
+  #hoja h2,#hoja h3,#hoja p{margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin:8px 0}
+  td{border-bottom:1px solid #999;padding:4px 2px;vertical-align:top}
+  .r{text-align:right;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<header id="h">Cotización Rápida</header>
+<main id="m"></main>
+<nav aria-label="Navegación principal">
+  <button data-v="nueva">➕ Cotizar</button>
+  <button data-v="docs">📁 Carpeta</button>
+  <button data-v="neg">🏪 Negocio</button>
+</nav>
+<div id="hoja"></div>
 <script>
-const K='cotrapida_v1',$=s=>document.querySelector(s),m=$('#m');
-let D={n:{},docs:[],c:0,r:0};try{D=JSON.parse(localStorage.getItem(K))||D}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert('Este navegador no está guardando. Descarga un respaldo.')}};
-const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const $$=n=>'$'+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
-const sub=d=>d.items.reduce((a,i)=>a+i.q*i.p,0),iva=d=>d.iva?sub(d)*.16:0,tot=d=>sub(d)+iva(d);
-const blank=()=>({cli:'',tel:'',iva:!!D.n.iva,items:[{d:'',q:1,p:0}],f:{}});
-let q=blank(),view='nueva';
-const logo=()=>/^data:image\//.test(D.n.logo||'')?D.n.logo:'';
-function head(){$('#h').innerHTML=(logo()?`<img src="${esc(logo())}" alt="">`:'')+`<span>${esc(D.n.nom||'Cotización Rápida')}</span>`}
-function go(v){head();view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({nueva,docs,neg})[v]();scrollTo(0,0)}
-function nueva(){
-m.innerHTML=`<div class="c"><label>Cliente<input id="cli" list="cl" value="${esc(q.cli)}"></label><datalist id="cl">${[...new Set(D.docs.map(d=>d.cli))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist><label>WhatsApp del cliente<input id="tel" type="tel" value="${esc(q.tel)}"></label></div>
-<div class="c">${q.items.map((i,x)=>`<div class="it" data-i="${x}"><input data-k="d" placeholder="Concepto" value="${esc(i.d)}"><input data-k="q" type="number" min="0" inputmode="decimal" aria-label="Cantidad" value="${i.q}"><input data-k="p" type="number" min="0" inputmode="decimal" placeholder="Precio" value="${i.p||''}"><button data-a="del" data-x="${x}" aria-label="Quitar">✕</button></div>`).join('')}<button class="w" data-a="add">+ Concepto</button></div>
-<div class="c"><label><input type="checkbox" id="iva" style="width:auto" ${q.iva?'checked':''}> Agregar IVA 16%</label><div class="tot" id="t">${$$(tot(q))}</div><button class="p w" data-a="save">Guardar cotización</button></div>`}
-function docs(){
-m.innerHTML=(D.docs.slice().reverse().map(d=>`<div class="c"><b>${esc(d.cli)}</b> · ${$$(tot(d))}<br><small>${d.folio}${d.rem?' → '+d.rem:''} · ${d.fecha} · ${d.rem?'✅ Autorizada':'⏳ Pendiente'}</small><br>
-${(d.rem?[['rem','🖨️ Remisión'],['ticket','🧾 Ticket'],['fact','Datos de factura']]:[['auth','✅ Autorizar'],['cot','🖨️ Imprimir'],['edit','Editar'],['kill','Borrar']]).concat([['wa','WhatsApp']]).map(([a,t])=>`<button data-a="${a}" data-id="${d.folio}">${t}</button>`).join('')}</div>`).join(''))||'<div class="c">Aún no hay documentos. Guarda tu primera cotización en «Cotizar».</div>'}
-function neg(){const n=D.n;const inp=(k,t,x='')=>`<label>${t}<input data-n="${k}" value="${esc(n[k])}" ${x}></label>`;
-m.innerHTML=`<div class="c"><b>🏪 Mi negocio</b>${logo()?`<img class="logo" src="${esc(logo())}" alt="Logotipo">`:''}<label>Logotipo<input type="file" id="lg" accept="image/*"></label>${logo()?'<button data-a="nologo">Quitar logotipo</button>':''}${inp('nom','Nombre del negocio')}${inp('tel','Teléfono / WhatsApp','type="tel"')}${inp('dir','Dirección o ciudad')}</div>
-<div class="c"><b>⚙️ Opciones de la cotización</b><label><input type="checkbox" data-n="iva" style="width:auto" ${n.iva?'checked':''}> IVA 16% activado siempre</label>${inp('vig','Vigencia en días','type="number" min="0" inputmode="numeric" placeholder="Sin vigencia"')}${inp('nota','Nota al pie (pago, anticipo, garantía)')}<button class="w" data-a="clear">🧹 Cotización en blanco</button></div>
-<div class="c"><b>💾 Respaldo</b><button class="w" data-a="back">Descargar respaldo</button><label>Restaurar respaldo<input type="file" id="res" accept=".json"></label></div><button class="p w" data-a="ok">✅ Listo, a cotizar</button>`}
-function fact(d){const F=[['rfc','RFC'],['raz','Nombre o razón social'],['cp','Código postal fiscal'],['reg','Régimen fiscal'],['uso','Uso de CFDI'],['mail','Correo']];
-m.innerHTML=`<div class="c"><b>Datos para facturar ${d.rem}</b>${F.map(([k,t])=>`<label>${t}<input data-f="${k}" value="${esc(d.f[k])}"></label>`).join('')}<button class="p w" data-a="send" data-id="${d.folio}">Enviar al contador</button></div>`;
-m.oninput2=()=>{m.querySelectorAll('[data-f]').forEach(e=>d.f[e.dataset.f]=e.value);save()}}
-async function imprimir(d,tipo){const h=$('#hoja'),n=D.n;h.className=tipo==='ticket'?'t':'';
-h.innerHTML=`${logo()?`<img src="${esc(logo())}" alt="">`:''}<h2>${esc(n.nom||'Mi negocio')}</h2><p>${esc(n.dir)} ${esc(n.tel)}</p><h3>${{cot:'Cotización '+d.folio,rem:'Nota de remisión '+d.rem,ticket:'Ticket '+d.rem}[tipo]}</h3><p>${d.fecha}<br>Cliente: ${esc(d.cli)}</p><table>${d.items.map(i=>`<tr><td>${i.q} × ${esc(i.d)}</td><td class="r">${$$(i.q*i.p)}</td></tr>`).join('')}</table><p class="r">${d.iva?'Subtotal '+$$(sub(d))+'<br>IVA '+$$(iva(d))+'<br>':''}<b>Total ${$$(tot(d))}</b></p>${tipo==='cot'&&n.vig?'<p>Vigencia: '+esc(n.vig)+' días</p>':''}${n.nota?'<p>'+esc(n.nota)+'</p>':''}<p>No es un comprobante fiscal.</p>${tipo==='rem'?'<br><br>Recibí: ______________________':''}`;const g=h.querySelector('img');if(g)await g.decode().catch(()=>{});window.print()}
-m.addEventListener('input',e=>{const t=e.target;if(m.oninput2&&t.dataset.f)return m.oninput2();
-if(t.dataset.n){D.n[t.dataset.n]=t.type==='checkbox'?t.checked:t.value;if(t.dataset.n==='iva'&&!q.folio)q.iva=t.checked;save();return head()}
-if(view!=='nueva')return;if(t.id==='cli'){q.cli=t.value;const old=D.docs.find(d=>d.cli===t.value);if(old&&!q.tel){q.tel=old.tel;$('#tel').value=old.tel}}
-if(t.id==='tel')q.tel=t.value;if(t.id==='iva')q.iva=t.checked;
-if(t.dataset.k){const i=q.items[t.parentNode.dataset.i];i[t.dataset.k]=t.dataset.k==='d'?t.value:Math.max(0,+t.value||0)}$('#t').textContent=$$(tot(q))});
-m.addEventListener('change',e=>{if(e.target.id==='lg'){const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),g=new Image();
-g.onload=()=>{const k=Math.min(1,400/Math.max(g.width,g.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(g.width*k));c.height=Math.max(1,Math.round(g.height*k));c.getContext('2d').drawImage(g,0,0,c.width,c.height);D.n.logo=c.toDataURL('image/png');URL.revokeObjectURL(u);save();go('neg')};
-g.onerror=()=>alert('No pude leer esa imagen.');g.src=u;return}
-if(e.target.id!=='res')return;e.target.files[0].text().then(x=>{const j=JSON.parse(x);if(!Array.isArray(j.docs))throw 0;if(confirm('Esto reemplaza lo guardado. ¿Seguir?')){D=j;D.n=D.n||{};q=blank();save();go('docs')}}).catch(()=>alert('Ese archivo no es un respaldo válido.'))});
-m.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=D.docs.find(x=>x.folio===b.dataset.id);
-if(a==='nologo'){delete D.n.logo;save();go('neg')}
-if(a==='clear'){q=blank();go('nueva')}
-if(a==='ok')go('nueva');
-if(a==='add'){q.items.push({d:'',q:1,p:0});nueva()}
-if(a==='del'&&q.items.length>1){q.items.splice(b.dataset.x,1);nueva()}
-if(a==='save'){if(!q.cli.trim()||!q.items.some(i=>i.d.trim()))return alert('Falta el cliente o el concepto.');
-const c=structuredClone(q);c.items=c.items.filter(i=>i.d.trim());
-if(c.folio)D.docs[D.docs.findIndex(x=>x.folio===c.folio)]=c;else{c.folio='COT-'+String(++D.c).padStart(4,'0');c.fecha=new Date().toLocaleDateString('es-MX');D.docs.push(c)}save();q=blank();go('docs')}
-if(a==='auth'&&confirm('¿El cliente autorizó '+d.folio+'?')){d.rem='REM-'+String(++D.r).padStart(4,'0');save();docs()}
-if(a==='edit'){q=structuredClone(d);go('nueva')}
-if(a==='kill'&&confirm('¿Borrar '+d.folio+'?')){D.docs=D.docs.filter(x=>x!==d);if(q.folio===d.folio)q=blank();save();docs()}
-if(['cot','rem','ticket'].includes(a))imprimir(d,a);
-if(a==='fact')fact(d);
-const wa=(tel,t)=>{let n=String(tel||'').replace(/\D/g,'');if(n.length===10)n='52'+n;open('https://wa.me/'+n+'?text='+encodeURIComponent(t))};
-if(a==='wa')wa(d.tel,`${D.n.nom||''}${D.n.tel?' · '+D.n.tel:''}\n${d.rem||d.folio} para ${d.cli}\n${d.items.map(i=>`${i.q} × ${i.d}: ${$$(i.q*i.p)}`).join('\n')}\nTotal: ${$$(tot(d))}${!d.rem&&D.n.vig?'\nVigencia: '+D.n.vig+' días':''}${D.n.nota?'\n'+D.n.nota:''}`);
-if(a==='send')wa('',`Datos para factura ${d.rem}\n${Object.entries({RFC:'rfc',Nombre:'raz',CP:'cp','Régimen':'reg','Uso CFDI':'uso',Correo:'mail'}).map(([t,k])=>t+': '+(d.f[k]||'')).join('\n')}\nSubtotal: ${$$(sub(d))}\nIVA: ${$$(iva(d))}\nTotal: ${$$(tot(d))}`);
-if(a==='back'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));l.download='respaldo-cotizaciones.json';l.click()}});
-document.querySelector('nav').onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};
-$('#s').onclick=()=>go('neg');
+const K = 'cotrapida_v1';
+const $ = s => document.querySelector(s);
+const m = $('#m');
+
+let D = { n: {}, docs: [], c: 0, r: 0, lastBack: '' };
+try {
+  const stored = JSON.parse(localStorage.getItem(K));
+  if (stored && typeof stored === 'object') {
+    D = Object.assign({ n: {}, docs: [], c: 0, r: 0, lastBack: '' }, stored);
+    D.n = D.n || {};
+    D.docs = Array.isArray(D.docs) ? D.docs : [];
+  }
+} catch (e) {}
+
+const save = () => {
+  try {
+    localStorage.setItem(K, JSON.stringify(D));
+  } catch (e) {
+    alert('No se pudo guardar en este navegador (espacio lleno o modo privado). Descarga un respaldo en «Negocio».');
+  }
+};
+
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const $$ = n => '$' + Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const getIvaRate = d => {
+  if (typeof d.ivaRate === 'number') return d.ivaRate;
+  return d.iva ? 16 : 0;
+};
+const sub = d => (d.items || []).reduce((a, i) => a + (Number(i.q) || 0) * (Number(i.p) || 0), 0);
+const descAmt = d => Math.min(sub(d), Math.max(0, Number(d.desc) || 0));
+const base = d => Math.max(0, sub(d) - descAmt(d));
+const iva = d => base(d) * (getIvaRate(d) / 100);
+const tot = d => base(d) + iva(d);
+const antAmt = d => Math.min(tot(d), Math.max(0, Number(d.ant) || 0));
+const saldo = d => Math.max(0, tot(d) - antAmt(d));
+
+const defaultIvaRate = () => {
+  if (typeof D.n.ivaRate === 'number') return D.n.ivaRate;
+  return D.n.iva ? 16 : 0;
+};
+
+const blank = () => ({
+  cli: '',
+  tel: '',
+  ivaRate: defaultIvaRate(),
+  desc: 0,
+  ant: 0,
+  items: [{ d: '', q: 1, p: 0 }],
+  f: {}
+});
+
+let q = blank();
+let view = 'nueva';
+let activeFactId = null;
+let filtroTxt = '';
+let filtroEst = 'all';
+
+const logo = () => /^data:image\//.test(D.n.logo || '') ? D.n.logo : '';
+
+function head() {
+  $('#h').innerHTML = (logo() ? `<img src="${esc(logo())}" alt="Logotipo">` : '') +
+    `<span>${esc(D.n.nom || 'Cotización Rápida')}</span>`;
+}
+
+function go(v) {
+  head();
+  view = v;
+  activeFactId = null;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  ({ nueva, docs, neg })[v]();
+  scrollTo(0, 0);
+}
+
+function resumenTotalesHtml(d) {
+  const s = sub(d), ds = descAmt(d), iv = iva(d), t = tot(d), an = antAmt(d), sl = saldo(d);
+  const rate = getIvaRate(d);
+  const lines = [];
+  if (ds > 0 || rate > 0) lines.push(`Subtotal: ${$$(s)}`);
+  if (ds > 0) lines.push(`Descuento: -${$$(ds)}`);
+  if (rate > 0) lines.push(`IVA (${rate}%): ${$$(iv)}`);
+  let out = `<div class="sub">${lines.join('<br>')}</div><div class="tot">${$$(t)}</div>`;
+  if (an > 0) {
+    out += `<div class="sub">Anticipo: ${$$(an)} · <b>Saldo: ${$$(sl)}</b></div>`;
+  }
+  return out;
+}
+
+function updateQuoteTotals() {
+  const box = $('#resumenTot');
+  if (box) box.innerHTML = resumenTotalesHtml(q);
+}
+
+function nueva() {
+  const clientes = [...new Set(D.docs.map(d => d.cli).filter(Boolean))];
+  const rate = getIvaRate(q);
+  m.innerHTML = `
+  <div class="c">
+    <label>Cliente
+      <input id="cli" list="cl" placeholder="Nombre del cliente o negocio" value="${esc(q.cli)}">
+    </label>
+    <datalist id="cl">${clientes.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    <label>WhatsApp del cliente
+      <input id="tel" type="tel" inputmode="tel" placeholder="10 dígitos (ej. 8261234567)" value="${esc(q.tel)}">
+    </label>
+  </div>
+  <div class="c">
+    <b>Conceptos</b>
+    ${q.items.map((i, x) => `
+      <div class="it" data-i="${x}">
+        <input class="desc" data-k="d" placeholder="Descripción o servicio" value="${esc(i.d)}">
+        <div>
+          <label>Cant.<input data-k="q" type="number" min="0" step="any" inputmode="decimal" value="${i.q}"></label>
+        </div>
+        <div>
+          <label>Precio<input data-k="p" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00" value="${i.p || ''}"></label>
+        </div>
+        <button class="d" data-a="del" data-x="${x}" aria-label="Quitar concepto" style="margin-bottom:6px">✕</button>
+      </div>`).join('')}
+    <button class="w" data-a="add">+ Agregar concepto</button>
+  </div>
+  <div class="c">
+    <div class="row2">
+      <label>Impuesto (IVA)
+        <select id="ivaRate">
+          <option value="0" ${rate === 0 ? 'selected' : ''}>Sin IVA (0%)</option>
+          <option value="8" ${rate === 8 ? 'selected' : ''}>IVA Frontera (8%)</option>
+          <option value="16" ${rate === 16 ? 'selected' : ''}>IVA General (16%)</option>
+        </select>
+      </label>
+      <label>Descuento ($)
+        <input id="desc" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00" value="${q.desc || ''}">
+      </label>
+    </div>
+    <label>Anticipo recibido ($) — opcional
+      <input id="ant" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00" value="${q.ant || ''}">
+    </label>
+    <div id="resumenTot">${resumenTotalesHtml(q)}</div>
+    <button class="p w" data-a="save">${q.folio ? 'Guardar cambios (' + esc(q.folio) + ')' : 'Guardar cotización'}</button>
+    ${q.folio ? '<button class="w" data-a="clear">Cancelar edición</button>' : ''}
+  </div>`;
+}
+
+function renderDocsList() {
+  const box = $('#docsList');
+  if (!box) return;
+  const term = filtroTxt.trim().toLowerCase();
+  const list = D.docs.slice().reverse().filter(d => {
+    if (filtroEst === 'pend' && d.rem) return false;
+    if (filtroEst === 'auth' && !d.rem) return false;
+    if (!term) return true;
+    return [d.cli, d.folio, d.rem, d.tel].some(v => String(v || '').toLowerCase().includes(term)) ||
+      (d.items || []).some(i => String(i.d || '').toLowerCase().includes(term));
+  });
+  if (!D.docs.length) {
+    box.innerHTML = '<div class="c muted">Aún no hay documentos. Guarda tu primera cotización en «Cotizar».</div>';
+    return;
+  }
+  if (!list.length) {
+    box.innerHTML = '<div class="c muted">No hay documentos que coincidan con tu búsqueda.</div>';
+    return;
+  }
+  box.innerHTML = list.map(d => `
+    <div class="c">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+        <div>
+          <b>${esc(d.cli)}</b><br>
+          <small class="muted">${esc(d.folio)}${d.rem ? ' → ' + esc(d.rem) : ''} · ${esc(d.fecha)}</small>
+        </div>
+        <div style="text-align:right">
+          <b>${$$(tot(d))}</b><br>
+          <span class="badge ${d.rem ? 'ok' : ''}">${d.rem ? 'Autorizada' : 'Pendiente'}</span>
+        </div>
+      </div>
+      ${antAmt(d) > 0 ? `<div class="muted">Anticipo: ${$$(antAmt(d))} · Saldo: <b>${$$(saldo(d))}</b></div>` : ''}
+      <div class="actions">
+        ${(d.rem
+          ? [['rem', '🖨️ Remisión'], ['ticket', '🧾 Ticket'], ['fact', '📄 Factura']]
+          : [['auth', '✅ Autorizar'], ['cot', '🖨️ Imprimir'], ['edit', '✏️ Editar'], ['kill', 'Borrar']]
+        ).concat([['wa', '💬 WhatsApp']]).map(([a, t]) =>
+          `<button class="${a === 'kill' ? 'd' : ''}" data-a="${a}" data-id="${esc(d.folio)}">${t}</button>`
+        ).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function docs() {
+  m.innerHTML = `
+  <div class="c">
+    <input id="qSearch" type="search" placeholder="Buscar por cliente, folio o concepto…" value="${esc(filtroTxt)}" style="margin-bottom:6px">
+    <div class="chips">
+      <button data-f-est="all" class="${filtroEst === 'all' ? 'on' : ''}">Todas (${D.docs.length})</button>
+      <button data-f-est="pend" class="${filtroEst === 'pend' ? 'on' : ''}">Pendientes (${D.docs.filter(d => !d.rem).length})</button>
+      <button data-f-est="auth" class="${filtroEst === 'auth' ? 'on' : ''}">Autorizadas (${D.docs.filter(d => d.rem).length})</button>
+    </div>
+  </div>
+  <div id="docsList"></div>`;
+  renderDocsList();
+}
+
+function neg() {
+  const n = D.n;
+  const defRate = defaultIvaRate();
+  const inp = (k, t, x = '') => `<label>${t}<input data-n="${k}" value="${esc(n[k])}" ${x}></label>`;
+  const warnBack = D.docs.length > 0 && !D.lastBack
+    ? '<div class="warn">💡 Aún no has descargado un respaldo. Si borras el caché o cambias de celular, podrías perder tus cotizaciones.</div>'
+    : (D.lastBack ? `<p class="muted">Último respaldo: ${esc(D.lastBack)}</p>` : '');
+  m.innerHTML = `
+  <div class="c">
+    <b>🏪 Mi negocio</b>
+    ${logo() ? `<img class="logo" src="${esc(logo())}" alt="Logotipo">` : ''}
+    <label>Logotipo (se ajusta automáticamente)
+      <input type="file" id="lg" accept="image/*">
+    </label>
+    ${logo() ? '<button data-a="nologo">Quitar logotipo</button>' : ''}
+    ${inp('nom', 'Nombre del negocio')}
+    ${inp('tel', 'Teléfono / WhatsApp del negocio', 'type="tel" inputmode="tel"')}
+    ${inp('dir', 'Dirección o ciudad')}
+    ${inp('cont', 'WhatsApp del contador (opcional, para datos de factura)', 'type="tel" inputmode="tel" placeholder="10 dígitos"')}
+  </div>
+  <div class="c">
+    <b>⚙️ Opciones por defecto</b>
+    <label>IVA predeterminado en cotizaciones nuevas
+      <select data-n="ivaRate">
+        <option value="0" ${defRate === 0 ? 'selected' : ''}>Sin IVA (0%)</option>
+        <option value="8" ${defRate === 8 ? 'selected' : ''}>IVA Frontera (8%)</option>
+        <option value="16" ${defRate === 16 ? 'selected' : ''}>IVA General (16%)</option>
+      </select>
+    </label>
+    ${inp('vig', 'Vigencia en días', 'type="number" min="0" inputmode="numeric" placeholder="Sin vigencia"')}
+    ${inp('nota', 'Nota al pie (forma de pago, garantía, cuentas)')}
+    <button class="w" data-a="clear">🧹 Iniciar cotización en blanco</button>
+  </div>
+  <div class="c">
+    <b>💾 Respaldo y datos locales</b>
+    ${warnBack}
+    <p class="muted">Documentos guardados en este dispositivo: <b>${D.docs.length}</b></p>
+    <button class="w" data-a="back">Descargar respaldo (.json)</button>
+    <label>Restaurar respaldo
+      <input type="file" id="res" accept=".json">
+    </label>
+  </div>
+  <button class="p w" data-a="ok">✅ Listo, ir a cotizar</button>
+  <p class="muted" style="text-align:center;margin-top:8px"><a href="privacidad.html" style="color:#4a5d68">Política de privacidad</a></p>`;
+}
+
+function fact(d) {
+  view = 'fact';
+  activeFactId = d.folio;
+  d.f = d.f || {};
+  const F = [
+    ['rfc', 'RFC'],
+    ['raz', 'Nombre o razón social'],
+    ['cp', 'Código postal fiscal'],
+    ['reg', 'Régimen fiscal'],
+    ['uso', 'Uso de CFDI'],
+    ['mail', 'Correo electrónico']
+  ];
+  m.innerHTML = `
+  <div class="c">
+    <b>📄 Datos para facturar ${esc(d.rem)}</b>
+    <p class="muted">${esc(d.cli)} · Total: <b>${$$(tot(d))}</b></p>
+    ${F.map(([k, t]) => `<label>${t}<input data-f="${k}" value="${esc(d.f[k])}"></label>`).join('')}
+    <button class="p w" data-a="send" data-id="${esc(d.folio)}">Enviar al contador por WhatsApp</button>
+    <button class="w" data-a="backDocs">← Volver a carpeta</button>
+  </div>`;
+  scrollTo(0, 0);
+}
+
+async function imprimir(d, tipo) {
+  const h = $('#hoja'), n = D.n;
+  const ds = descAmt(d), rate = getIvaRate(d), an = antAmt(d);
+  h.className = tipo === 'ticket' ? 't' : '';
+  const titulo = { cot: 'Cotización ' + d.folio, rem: 'Nota de remisión ' + d.rem, ticket: 'Ticket ' + d.rem }[tipo];
+  h.innerHTML = `
+    ${logo() ? `<img src="${esc(logo())}" alt="">` : ''}
+    <h2>${esc(n.nom || 'Mi negocio')}</h2>
+    <p>${esc(n.dir || '')}${n.dir && n.tel ? ' · ' : ''}${esc(n.tel || '')}</p>
+    <h3>${esc(titulo)}</h3>
+    <p>${esc(d.fecha)}<br>Cliente: ${esc(d.cli)}</p>
+    <table>
+      ${(d.items || []).map(i => `<tr><td>${esc(i.q)} × ${esc(i.d)}</td><td class="r">${$$(Number(i.q) * Number(i.p))}</td></tr>`).join('')}
+    </table>
+    <p class="r">
+      ${ds > 0 || rate > 0 ? 'Subtotal: ' + $$(sub(d)) + '<br>' : ''}
+      ${ds > 0 ? 'Descuento: -' + $$(ds) + '<br>' : ''}
+      ${rate > 0 ? `IVA (${rate}%): ${$$(iva(d))}<br>` : ''}
+      <b>Total: ${$$(tot(d))}</b>
+      ${an > 0 ? `<br>Anticipo: ${$$(an)}<br><b>Saldo: ${$$(saldo(d))}</b>` : ''}
+    </p>
+    ${tipo === 'cot' && n.vig ? `<p>Vigencia: ${esc(n.vig)} días</p>` : ''}
+    ${n.nota ? `<p>${esc(n.nota)}</p>` : ''}
+    <p><small>No es un comprobante fiscal.</small></p>
+    ${tipo === 'rem' ? '<br><br>Recibí de conformidad: _____________________' : ''}`;
+  const g = h.querySelector('img');
+  if (g) await g.decode().catch(() => {});
+  window.print();
+}
+
+const openWa = (tel, text) => {
+  let n = String(tel || '').replace(/\D/g, '');
+  if (n.length === 10) n = '52' + n;
+  const url = 'https://wa.me/' + n + '?text=' + encodeURIComponent(text);
+  window.open(url, '_blank', 'noopener,noreferrer');
+};
+
+m.addEventListener('input', e => {
+  const t = e.target;
+  if (view === 'fact' && activeFactId && t.dataset.f) {
+    const d = D.docs.find(x => x.folio === activeFactId);
+    if (d) {
+      d.f = d.f || {};
+      d.f[t.dataset.f] = t.value;
+      save();
+    }
+    return;
+  }
+  if (view === 'docs' && t.id === 'qSearch') {
+    filtroTxt = t.value;
+    renderDocsList();
+    return;
+  }
+  if (t.dataset.n) {
+    if (t.dataset.n === 'ivaRate') {
+      D.n.ivaRate = Number(t.value) || 0;
+      if (!q.folio) q.ivaRate = D.n.ivaRate;
+    } else {
+      D.n[t.dataset.n] = t.type === 'checkbox' ? t.checked : t.value;
+    }
+    save();
+    head();
+    return;
+  }
+  if (view !== 'nueva') return;
+  if (t.id === 'cli') {
+    q.cli = t.value;
+    const old = D.docs.find(d => d.cli === t.value);
+    if (old && !q.tel && old.tel) {
+      q.tel = old.tel;
+      $('#tel').value = old.tel;
+    }
+  }
+  if (t.id === 'tel') q.tel = t.value;
+  if (t.id === 'desc') q.desc = Math.max(0, Number(t.value) || 0);
+  if (t.id === 'ant') q.ant = Math.max(0, Number(t.value) || 0);
+  if (t.dataset.k) {
+    const row = t.closest('.it');
+    if (row) {
+      const i = q.items[Number(row.dataset.i)];
+      i[t.dataset.k] = t.dataset.k === 'd' ? t.value : Math.max(0, Number(t.value) || 0);
+    }
+  }
+  updateQuoteTotals();
+});
+
+m.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'ivaRate' && view === 'nueva') {
+    q.ivaRate = Number(t.value) || 0;
+    updateQuoteTotals();
+    return;
+  }
+  if (t.dataset.n === 'ivaRate') {
+    D.n.ivaRate = Number(t.value) || 0;
+    if (!q.folio) q.ivaRate = D.n.ivaRate;
+    save();
+    return;
+  }
+  if (t.id === 'lg') {
+    const f = t.files[0];
+    if (!f) return;
+    const u = URL.createObjectURL(f);
+    const g = new Image();
+    g.onload = () => {
+      const k = Math.min(1, 400 / Math.max(g.width, g.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(g.width * k));
+      c.height = Math.max(1, Math.round(g.height * k));
+      c.getContext('2d').drawImage(g, 0, 0, c.width, c.height);
+      D.n.logo = c.toDataURL('image/png');
+      URL.revokeObjectURL(u);
+      save();
+      go('neg');
+    };
+    g.onerror = () => {
+      URL.revokeObjectURL(u);
+      alert('No pude leer esa imagen.');
+    };
+    g.src = u;
+    return;
+  }
+  if (t.id === 'res') {
+    const f = t.files[0];
+    if (!f) return;
+    f.text().then(x => {
+      const j = JSON.parse(x);
+      if (!Array.isArray(j.docs)) throw new Error('invalid');
+      if (confirm('Esto reemplazará los datos guardados actualmente. ¿Continuar?')) {
+        D = Object.assign({ n: {}, docs: [], c: 0, r: 0, lastBack: '' }, j);
+        D.n = D.n || {};
+        q = blank();
+        save();
+        go('docs');
+      }
+    }).catch(() => alert('Ese archivo no es un respaldo válido.'));
+  }
+});
+
+m.addEventListener('click', e => {
+  const fBtn = e.target.closest('[data-f-est]');
+  if (fBtn) {
+    filtroEst = fBtn.dataset.fEst;
+    m.querySelectorAll('[data-f-est]').forEach(b => b.classList.toggle('on', b === fBtn));
+    renderDocsList();
+    return;
+  }
+  const b = e.target.closest('[data-a]');
+  if (!b) return;
+  const a = b.dataset.a;
+  const d = D.docs.find(x => x.folio === b.dataset.id);
+
+  if (a === 'nologo') { delete D.n.logo; save(); go('neg'); }
+  if (a === 'clear') { q = blank(); go('nueva'); }
+  if (a === 'ok') go('nueva');
+  if (a === 'backDocs') go('docs');
+  if (a === 'add') { q.items.push({ d: '', q: 1, p: 0 }); nueva(); }
+  if (a === 'del' && q.items.length > 1) { q.items.splice(Number(b.dataset.x), 1); nueva(); }
+  if (a === 'save') {
+    if (!q.cli.trim() || !q.items.some(i => i.d.trim())) {
+      return alert('Escribe al menos el nombre del cliente y un concepto.');
+    }
+    const c = structuredClone(q);
+    c.items = c.items.filter(i => i.d.trim());
+    c.iva = c.ivaRate > 0;
+    const idx = c.folio ? D.docs.findIndex(x => x.folio === c.folio) : -1;
+    if (idx >= 0) {
+      D.docs[idx] = c;
+    } else {
+      c.folio = 'COT-' + String(++D.c).padStart(4, '0');
+      c.fecha = new Date().toLocaleDateString('es-MX');
+      D.docs.push(c);
+    }
+    save();
+    q = blank();
+    go('docs');
+  }
+  if (a === 'auth' && d && confirm('¿El cliente autorizó ' + d.folio + '? Se convertirá en nota de remisión.')) {
+    d.rem = 'REM-' + String(++D.r).padStart(4, '0');
+    save();
+    docs();
+  }
+  if (a === 'edit' && d) { q = structuredClone(d); q.ivaRate = getIvaRate(q); go('nueva'); }
+  if (a === 'kill' && d && confirm('¿Borrar ' + d.folio + '? Esta acción no se puede deshacer.')) {
+    D.docs = D.docs.filter(x => x !== d);
+    if (q.folio === d.folio) q = blank();
+    save();
+    docs();
+  }
+  if (['cot', 'rem', 'ticket'].includes(a) && d) imprimir(d, a);
+  if (a === 'fact' && d) fact(d);
+  if (a === 'wa' && d) {
+    const rate = getIvaRate(d), ds = descAmt(d), an = antAmt(d);
+    const lines = [
+      `${D.n.nom || ''}${D.n.tel ? ' · ' + D.n.tel : ''}`.trim(),
+      `${d.rem || d.folio} para ${d.cli}`,
+      ...d.items.map(i => `• ${i.q} × ${i.d}: ${$$(Number(i.q) * Number(i.p))}`),
+      ...(ds > 0 ? [`Descuento: -${$$(ds)}`] : []),
+      ...(rate > 0 ? [`Subtotal: ${$$(base(d))}`, `IVA (${rate}%): ${$$(iva(d))}`] : []),
+      `Total: ${$$(tot(d))}`,
+      ...(an > 0 ? [`Anticipo: ${$$(an)}`, `Saldo pendiente: ${$$(saldo(d))}`] : []),
+      ...(!d.rem && D.n.vig ? [`Vigencia: ${D.n.vig} días`] : []),
+      ...(D.n.nota ? [D.n.nota] : [])
+    ].filter(Boolean);
+    openWa(d.tel, lines.join('\n'));
+  }
+  if (a === 'send' && d) {
+    d.f = d.f || {};
+    const rate = getIvaRate(d);
+    const text = [
+      `Datos para factura ${d.rem}`,
+      ...Object.entries({ RFC: 'rfc', 'Razón social': 'raz', CP: 'cp', 'Régimen': 'reg', 'Uso CFDI': 'uso', Correo: 'mail' })
+        .map(([label, key]) => `${label}: ${d.f[key] || ''}`),
+      `Subtotal: ${$$(base(d))}`,
+      ...(rate > 0 ? [`IVA (${rate}%): ${$$(iva(d))}`] : []),
+      `Total: ${$$(tot(d))}`
+    ].join('\n');
+    openWa(D.n.cont || '', text);
+  }
+  if (a === 'back') {
+    D.lastBack = new Date().toLocaleDateString('es-MX');
+    save();
+    const blob = new Blob([JSON.stringify(D, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const l = document.createElement('a');
+    l.href = url;
+    l.download = `respaldo-cotizaciones-${new Date().toISOString().slice(0, 10)}.json`;
+    l.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    go('neg');
+  }
+});
+
+document.querySelector('nav').addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]');
+  if (b) go(b.dataset.v);
+});
+
 go('nueva');
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
-if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
-</script></body></html>
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persist().catch(() => {});
+}
+</script>
+</body>
+</html>
