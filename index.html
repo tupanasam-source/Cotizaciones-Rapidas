@@ -8,11 +8,13 @@ button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:11px 14px
 .tot{font-size:28px;font-weight:800;text-align:right}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #cbd5da;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;background:none}nav .on{color:#0f766e;border-bottom:3px solid}
 #s{position:fixed;right:14px;bottom:72px;width:56px;height:56px;border-radius:50%;background:#0b2a3a;color:#fff;font-size:26px;box-shadow:0 4px 12px #0005}
-#hoja{display:none;position:fixed;inset:0;background:#000a;z-index:50;overflow:auto;padding:14px}#hoja.ver{display:block}#hoja .papel{background:#fff;border-radius:10px;max-width:560px;margin:auto;padding:18px}#hoja.t .papel{max-width:320px;font-size:13px}#hoja table{width:100%;border-collapse:collapse}#hoja td{border-bottom:1px solid #999;padding:4px 2px;vertical-align:top}.r{text-align:right}#hoja .barra{max-width:560px;margin:10px auto;display:flex;gap:6px}#hoja .barra button{flex:1}
-@media print{body{background:#fff;padding:0}body>:not(#hoja){display:none}#hoja{position:static;display:block;background:#fff;padding:8mm;overflow:visible}#hoja .barra{display:none}#hoja .papel{box-shadow:none;max-width:none;padding:0}#hoja.t{width:58mm;padding:0;font-size:11px}}
+header{display:flex;align-items:center;gap:10px}header img{height:36px;max-width:90px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.logo{display:block;max-width:160px;max-height:90px;margin:4px 0 8px}#hoja img{max-width:45mm;max-height:25mm}
+#hoja{display:none}
+@media print{body{background:#fff;padding:0}body>:not(#hoja){display:none}#hoja{display:block;padding:8mm}#hoja.t{width:58mm;padding:0;font-size:11px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #999;padding:4px 2px;vertical-align:top}.r{text-align:right}}
 </style></head><body><header id="h">Cotización Rápida</header><main id="m"></main>
 <nav><button data-v="nueva">➕ Cotizar</button><button data-v="docs">📁 Carpeta</button><button data-v="neg">🏪 Negocio</button></nav>
-<button id="s" aria-label="Nueva cotización">S</button><div id="hoja"></div>
+<button id="s" aria-label="Mi negocio y opciones">S</button><div id="hoja"></div>
 <script>
 const K='cotrapida_v1',$=s=>document.querySelector(s),m=$('#m');
 let D={n:{},docs:[],c:0,r:0};try{D=JSON.parse(localStorage.getItem(K))||D}catch(e){}
@@ -20,9 +22,11 @@ const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert('Es
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const $$=n=>'$'+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
 const sub=d=>d.items.reduce((a,i)=>a+i.q*i.p,0),iva=d=>d.iva?sub(d)*.16:0,tot=d=>sub(d)+iva(d);
-const blank=()=>({cli:'',tel:'',iva:false,items:[{d:'',q:1,p:0}],f:{}});
+const blank=()=>({cli:'',tel:'',iva:!!D.n.iva,items:[{d:'',q:1,p:0}],f:{}});
 let q=blank(),view='nueva';
-function go(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({nueva,docs,neg})[v]();scrollTo(0,0)}
+const logo=()=>/^data:image\//.test(D.n.logo||'')?D.n.logo:'';
+function head(){$('#h').innerHTML=(logo()?`<img src="${esc(logo())}" alt="">`:'')+`<span>${esc(D.n.nom||'Cotización Rápida')}</span>`}
+function go(v){head();view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));({nueva,docs,neg})[v]();scrollTo(0,0)}
 function nueva(){
 m.innerHTML=`<div class="c"><label>Cliente<input id="cli" list="cl" value="${esc(q.cli)}"></label><datalist id="cl">${[...new Set(D.docs.map(d=>d.cli))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist><label>WhatsApp del cliente<input id="tel" type="tel" value="${esc(q.tel)}"></label></div>
 <div class="c">${q.items.map((i,x)=>`<div class="it" data-i="${x}"><input data-k="d" placeholder="Concepto" value="${esc(i.d)}"><input data-k="q" type="number" min="0" inputmode="decimal" aria-label="Cantidad" value="${i.q}"><input data-k="p" type="number" min="0" inputmode="decimal" placeholder="Precio" value="${i.p||''}"><button data-a="del" data-x="${x}" aria-label="Quitar">✕</button></div>`).join('')}<button class="w" data-a="add">+ Concepto</button></div>
@@ -30,25 +34,28 @@ m.innerHTML=`<div class="c"><label>Cliente<input id="cli" list="cl" value="${esc
 function docs(){
 m.innerHTML=(D.docs.slice().reverse().map(d=>`<div class="c"><b>${esc(d.cli)}</b> · ${$$(tot(d))}<br><small>${d.folio}${d.rem?' → '+d.rem:''} · ${d.fecha} · ${d.rem?'✅ Autorizada':'⏳ Pendiente'}</small><br>
 ${(d.rem?[['rem','🖨️ Remisión'],['ticket','🧾 Ticket'],['fact','Datos de factura']]:[['auth','✅ Autorizar'],['cot','🖨️ Imprimir'],['edit','Editar'],['kill','Borrar']]).concat([['wa','WhatsApp']]).map(([a,t])=>`<button data-a="${a}" data-id="${d.folio}">${t}</button>`).join('')}</div>`).join(''))||'<div class="c">Aún no hay documentos. Guarda tu primera cotización en «Cotizar».</div>'}
-function neg(){const n=D.n;m.innerHTML=`<div class="c">${[['nom','Nombre del negocio'],['tel','WhatsApp'],['dir','Dirección o ciudad']].map(([k,t])=>`<label>${t}<input data-n="${k}" value="${esc(n[k])}"></label>`).join('')}</div><div class="c"><button class="w" data-a="back">💾 Descargar respaldo</button><label>Restaurar respaldo<input type="file" id="res" accept=".json"></label></div>`}
+function neg(){const n=D.n;const inp=(k,t,x='')=>`<label>${t}<input data-n="${k}" value="${esc(n[k])}" ${x}></label>`;
+m.innerHTML=`<div class="c"><b>🏪 Mi negocio</b>${logo()?`<img class="logo" src="${esc(logo())}" alt="Logotipo">`:''}<label>Logotipo<input type="file" id="lg" accept="image/*"></label>${logo()?'<button data-a="nologo">Quitar logotipo</button>':''}${inp('nom','Nombre del negocio')}${inp('tel','Teléfono / WhatsApp','type="tel"')}${inp('dir','Dirección o ciudad')}</div>
+<div class="c"><b>⚙️ Opciones de la cotización</b><label><input type="checkbox" data-n="iva" style="width:auto" ${n.iva?'checked':''}> IVA 16% activado siempre</label>${inp('vig','Vigencia en días','type="number" min="0" inputmode="numeric" placeholder="Sin vigencia"')}${inp('nota','Nota al pie (pago, anticipo, garantía)')}<button class="w" data-a="clear">🧹 Cotización en blanco</button></div>
+<div class="c"><b>💾 Respaldo</b><button class="w" data-a="back">Descargar respaldo</button><label>Restaurar respaldo<input type="file" id="res" accept=".json"></label></div><button class="p w" data-a="ok">✅ Listo, a cotizar</button>`}
 function fact(d){const F=[['rfc','RFC'],['raz','Nombre o razón social'],['cp','Código postal fiscal'],['reg','Régimen fiscal'],['uso','Uso de CFDI'],['mail','Correo']];
 m.innerHTML=`<div class="c"><b>Datos para facturar ${d.rem}</b>${F.map(([k,t])=>`<label>${t}<input data-f="${k}" value="${esc(d.f[k])}"></label>`).join('')}<button class="p w" data-a="send" data-id="${d.folio}">Enviar al contador</button></div>`;
 m.oninput2=()=>{m.querySelectorAll('[data-f]').forEach(e=>d.f[e.dataset.f]=e.value);save()}}
-function print(d,tipo){const h=$('#hoja'),n=D.n;h.className=tipo==='ticket'?'t':'';
-h.innerHTML=`<div class="papel"><h2>${esc(n.nom||'Mi negocio')}</h2><p>${esc(n.dir)} ${esc(n.tel)}</p><h3>${{cot:'Cotización '+d.folio,rem:'Nota de remisión '+d.rem,ticket:'Ticket '+d.rem}[tipo]}</h3><p>${d.fecha}<br>Cliente: ${esc(d.cli)}</p><table>${d.items.map(i=>`<tr><td>${i.q} × ${esc(i.d)}</td><td class="r">${$$(i.q*i.p)}</td></tr>`).join('')}</table><p class="r">${d.iva?'Subtotal '+$$(sub(d))+'<br>IVA '+$$(iva(d))+'<br>':''}<b>Total ${$$(tot(d))}</b></p><p>No es un comprobante fiscal.</p>${tipo==='rem'?'<br><br>Recibí: ______________________':''}</div><div class="barra"><button class="p" id="hp">🖨️ Imprimir</button><button id="hc">📤 Compartir</button><button id="hx">✕ Cerrar</button></div>`;
-h.classList.add('ver');
-$('#hx').onclick=()=>h.classList.remove('ver');
-h.onclick=e=>{if(e.target===h)h.classList.remove('ver')};
-$('#hp').onclick=()=>window.print();
-$('#hc').onclick=async()=>{const t=`${{cot:'Cotización '+d.folio,rem:'Nota de remisión '+d.rem,ticket:'Ticket '+d.rem}[tipo]} para ${d.cli}\n${d.items.map(i=>i.q+' × '+i.d+': '+$$(i.q*i.p)).join('\n')}\nTotal: ${$$(tot(d))}`;
-if(navigator.share){try{await navigator.share({title:'Cotización Rápida',text:t})}catch(e){}}else{try{await navigator.clipboard.writeText(t);alert('Copiado. Pégalo donde quieras compartirlo.')}catch(e){alert(t)}}}}
+async function imprimir(d,tipo){const h=$('#hoja'),n=D.n;h.className=tipo==='ticket'?'t':'';
+h.innerHTML=`${logo()?`<img src="${esc(logo())}" alt="">`:''}<h2>${esc(n.nom||'Mi negocio')}</h2><p>${esc(n.dir)} ${esc(n.tel)}</p><h3>${{cot:'Cotización '+d.folio,rem:'Nota de remisión '+d.rem,ticket:'Ticket '+d.rem}[tipo]}</h3><p>${d.fecha}<br>Cliente: ${esc(d.cli)}</p><table>${d.items.map(i=>`<tr><td>${i.q} × ${esc(i.d)}</td><td class="r">${$$(i.q*i.p)}</td></tr>`).join('')}</table><p class="r">${d.iva?'Subtotal '+$$(sub(d))+'<br>IVA '+$$(iva(d))+'<br>':''}<b>Total ${$$(tot(d))}</b></p>${tipo==='cot'&&n.vig?'<p>Vigencia: '+esc(n.vig)+' días</p>':''}${n.nota?'<p>'+esc(n.nota)+'</p>':''}<p>No es un comprobante fiscal.</p>${tipo==='rem'?'<br><br>Recibí: ______________________':''}`;const g=h.querySelector('img');if(g)await g.decode().catch(()=>{});window.print()}
 m.addEventListener('input',e=>{const t=e.target;if(m.oninput2&&t.dataset.f)return m.oninput2();
-if(t.dataset.n){D.n[t.dataset.n]=t.value;return save()}
+if(t.dataset.n){D.n[t.dataset.n]=t.type==='checkbox'?t.checked:t.value;if(t.dataset.n==='iva'&&!q.folio)q.iva=t.checked;save();return head()}
 if(view!=='nueva')return;if(t.id==='cli'){q.cli=t.value;const old=D.docs.find(d=>d.cli===t.value);if(old&&!q.tel){q.tel=old.tel;$('#tel').value=old.tel}}
 if(t.id==='tel')q.tel=t.value;if(t.id==='iva')q.iva=t.checked;
 if(t.dataset.k){const i=q.items[t.parentNode.dataset.i];i[t.dataset.k]=t.dataset.k==='d'?t.value:Math.max(0,+t.value||0)}$('#t').textContent=$$(tot(q))});
-m.addEventListener('change',e=>{if(e.target.id!=='res')return;e.target.files[0].text().then(x=>{const j=JSON.parse(x);if(!Array.isArray(j.docs))throw 0;if(confirm('Esto reemplaza lo guardado. ¿Seguir?')){D=j;save();go('docs')}}).catch(()=>alert('Ese archivo no es un respaldo válido.'))});
+m.addEventListener('change',e=>{if(e.target.id==='lg'){const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),g=new Image();
+g.onload=()=>{const k=Math.min(1,400/Math.max(g.width,g.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(g.width*k));c.height=Math.max(1,Math.round(g.height*k));c.getContext('2d').drawImage(g,0,0,c.width,c.height);D.n.logo=c.toDataURL('image/png');URL.revokeObjectURL(u);save();go('neg')};
+g.onerror=()=>alert('No pude leer esa imagen.');g.src=u;return}
+if(e.target.id!=='res')return;e.target.files[0].text().then(x=>{const j=JSON.parse(x);if(!Array.isArray(j.docs))throw 0;if(confirm('Esto reemplaza lo guardado. ¿Seguir?')){D=j;D.n=D.n||{};q=blank();save();go('docs')}}).catch(()=>alert('Ese archivo no es un respaldo válido.'))});
 m.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=D.docs.find(x=>x.folio===b.dataset.id);
+if(a==='nologo'){delete D.n.logo;save();go('neg')}
+if(a==='clear'){q=blank();go('nueva')}
+if(a==='ok')go('nueva');
 if(a==='add'){q.items.push({d:'',q:1,p:0});nueva()}
 if(a==='del'&&q.items.length>1){q.items.splice(b.dataset.x,1);nueva()}
 if(a==='save'){if(!q.cli.trim()||!q.items.some(i=>i.d.trim()))return alert('Falta el cliente o el concepto.');
@@ -57,14 +64,14 @@ if(c.folio)D.docs[D.docs.findIndex(x=>x.folio===c.folio)]=c;else{c.folio='COT-'+
 if(a==='auth'&&confirm('¿El cliente autorizó '+d.folio+'?')){d.rem='REM-'+String(++D.r).padStart(4,'0');save();docs()}
 if(a==='edit'){q=structuredClone(d);go('nueva')}
 if(a==='kill'&&confirm('¿Borrar '+d.folio+'?')){D.docs=D.docs.filter(x=>x!==d);if(q.folio===d.folio)q=blank();save();docs()}
-if(['cot','rem','ticket'].includes(a))print(d,a);
+if(['cot','rem','ticket'].includes(a))imprimir(d,a);
 if(a==='fact')fact(d);
 const wa=(tel,t)=>{let n=String(tel||'').replace(/\D/g,'');if(n.length===10)n='52'+n;open('https://wa.me/'+n+'?text='+encodeURIComponent(t))};
-if(a==='wa')wa(d.tel,`${D.n.nom||''}\n${d.rem||d.folio} para ${d.cli}\n${d.items.map(i=>`${i.q} × ${i.d}: ${$$(i.q*i.p)}`).join('\n')}\nTotal: ${$$(tot(d))}`);
+if(a==='wa')wa(d.tel,`${D.n.nom||''}${D.n.tel?' · '+D.n.tel:''}\n${d.rem||d.folio} para ${d.cli}\n${d.items.map(i=>`${i.q} × ${i.d}: ${$$(i.q*i.p)}`).join('\n')}\nTotal: ${$$(tot(d))}${!d.rem&&D.n.vig?'\nVigencia: '+D.n.vig+' días':''}${D.n.nota?'\n'+D.n.nota:''}`);
 if(a==='send')wa('',`Datos para factura ${d.rem}\n${Object.entries({RFC:'rfc',Nombre:'raz',CP:'cp','Régimen':'reg','Uso CFDI':'uso',Correo:'mail'}).map(([t,k])=>t+': '+(d.f[k]||'')).join('\n')}\nSubtotal: ${$$(sub(d))}\nIVA: ${$$(iva(d))}\nTotal: ${$$(tot(d))}`);
 if(a==='back'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));l.download='respaldo-cotizaciones.json';l.click()}});
 document.querySelector('nav').onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};
-$('#s').onclick=()=>{q=blank();go('nueva')};
+$('#s').onclick=()=>go('neg');
 go('nueva');
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
